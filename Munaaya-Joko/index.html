@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth overflow-hidden overflow-x-clip">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undangan Pernikahan — Munaaya &amp; Joko</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans, Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap Icons CDN (No manual SVG) -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+
+  <!-- AOS (Animate on Scroll) CSS -->
+  <link
+    href="https://unpkg.com/aos@2.3.4/dist/aos.css"
+    rel="stylesheet"
+  />
+
+  <!-- TailwindCSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'pure-white': '#FFFFFF',
+            'crisp-alabaster': '#F6F8FA',
+            'cool-mist': '#E2E7ED',
+            'obsidian-ink': '#121316',
+            'charcoal-fabric': '#232024',
+            'muted-slate': '#5E646E',
+            'studio-cerulean': '#0088CC',
+            'deep-ocean': '#00669E',
+            'ice-blue': '#E6F4FA',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            accent: ['"Montserrat"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #232024;
+      background-color: #ffffff;
+    }
+
+    .font-accent-label {
+      font-family: 'Montserrat', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+    }
+
+    /* Smooth crossfade for desktop showcase slideshow */
+    .showcase-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 1.4s ease-in-out, transform 6s ease-out;
+      transform: scale(1.02);
+    }
+
+    .showcase-slide.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Custom subtle scrollbar for desktop */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f6f8fa;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #0088cc;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="overflow-hidden bg-pure-white text-charcoal-fabric antialiased selection:bg-studio-cerulean selection:text-pure-white">
+
+  <!-- =========================================================
+       FULL-SCREEN LOCKED COVER OVERLAY (DESKTOP & MOBILE)
+       Blocks all scrolling & interaction until "Buka Undangan" is clicked
+  ========================================================== -->
+  <div
+    id="cover-overlay"
+    class="fixed inset-0 z-50 h-screen w-screen overflow-hidden transition-opacity duration-700 ease-in-out"
+  >
+    <!-- Desktop Cover (Matches Cover Page-Desktop) -->
+    <div class="hidden lg:flex relative w-full h-full items-end justify-center text-center pb-20 bg-studio-cerulean">
+      <img
+        src="assets/img/BG-Desktop.jpg"
+        alt="Cover Undangan Desktop Munaaya &amp; Joko"
+        class="absolute inset-0 w-full h-full object-cover object-center"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-black via-black/80 via-55% to-transparent"></div>
+
+      <div class="relative z-10 max-w-4xl mx-auto px-6 text-pure-white">
+        <p class="text-base font-light text-pure-white/90 tracking-wide mb-2">
+          We&rsquo;re invited you to the wedding of,
+        </p>
+        <h1 class="font-serif text-5xl xl:text-6xl font-semibold tracking-wider uppercase text-pure-white leading-none whitespace-nowrap">
+          Munaaya &amp; Joko
+        </h1>
+        <p class="mt-4 text-base font-medium text-pure-white/95 tracking-widest">
+          26 Desember 2026
+        </p>
+        <button
+          type="button"
+          class="btn-open-invitation mt-7 inline-flex items-center justify-center gap-2.5 bg-deep-ocean hover:bg-studio-cerulean text-pure-white font-accent-label text-xs font-semibold px-9 py-4 rounded-full shadow-xl transition-all duration-300 active:scale-95 cursor-pointer"
+        >
+          <span>Buka Undangan</span>
+          <i class="bi bi-envelope-open text-sm"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Cover (Matches Cover Page-Mobile) -->
+    <div class="flex lg:hidden relative w-full h-full items-end justify-center text-center pb-14 px-6 bg-studio-cerulean">
+      <img
+        src="assets/img/BG-Mobile.jpg"
+        alt="Cover Undangan Mobile Munaaya &amp; Joko"
+        class="absolute inset-0 w-full h-full object-cover object-top"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-black via-black/80 via-55% to-transparent"></div>
+
+      <div class="relative z-10 w-full max-w-xs mx-auto text-pure-white">
+        <p class="text-xs font-light text-pure-white/90 tracking-wide mb-2">
+          We&rsquo;re invited you to the wedding of,
+        </p>
+        <h1 class="font-serif text-3xl sm:text-4xl font-semibold tracking-wider uppercase leading-none text-pure-white whitespace-nowrap">
+          Munaaya &amp; Joko
+        </h1>
+        <p class="mt-3 text-sm font-medium text-pure-white/95 tracking-wider">
+          26 Desember 2026
+        </p>
+        <button
+          type="button"
+          class="btn-open-invitation mt-6 inline-flex items-center justify-center gap-2 bg-deep-ocean hover:bg-studio-cerulean text-pure-white font-accent-label text-[11px] font-semibold px-8 py-3.5 rounded-full shadow-lg transition-all duration-300 active:scale-95 cursor-pointer"
+        >
+          <span>Buka Undangan</span>
+          <i class="bi bi-envelope-open text-sm"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN RESPONSIVE WRAPPER (REVEALED AFTER COVER UNLOCK)
+  ========================================================== -->
+  <div class="lg:flex lg:min-h-screen w-full">
+
+    <!-- LEFT PANEL (DESKTOP ONLY): STICKY SHOWCASE & AUTO-GALLERY -->
+    <aside class="hidden lg:block lg:flex-1 lg:sticky lg:top-0 lg:h-screen overflow-hidden bg-deep-ocean relative">
+      <div id="desktop-slideshow" class="absolute inset-0 w-full h-full">
+        <!-- Slide 1: 3-Column Portrait Grid (1, 2, 3) -->
+        <div class="showcase-slide active grid grid-cols-3 h-full w-full">
+          <img src="assets/img/1.jpg" alt="Galeri 1" class="w-full h-full object-cover object-top" />
+          <img src="assets/img/2.jpg" alt="Galeri 2" class="w-full h-full object-cover object-top" />
+          <img src="assets/img/3.jpg" alt="Galeri 3" class="w-full h-full object-cover object-top" />
+        </div>
+
+        <!-- Slide 2: 3-Column Portrait Grid (5, 6, 7) -->
+        <div class="showcase-slide grid grid-cols-3 h-full w-full">
+          <img src="assets/img/5.jpeg" alt="Galeri 5" class="w-full h-full object-cover object-top" />
+          <img src="assets/img/6.jpeg" alt="Galeri 6" class="w-full h-full object-cover object-top" />
+          <img src="assets/img/7.jpeg" alt="Galeri 7" class="w-full h-full object-cover object-top" />
+        </div>
+      </div>
+
+      <div class="absolute inset-0 bg-gradient-to-t from-obsidian-ink/85 via-obsidian-ink/30 to-studio-cerulean/20"></div>
+
+      <div class="relative z-10 h-full flex flex-col justify-end items-center p-12 pb-20 text-pure-white">
+        <div class="text-center max-w-2xl mx-auto">
+          <p class="text-sm md:text-base font-light text-pure-white/90 mb-2 tracking-wide">
+            We&rsquo;re invited you to the wedding of,
+          </p>
+          <h2 class="font-serif text-5xl xl:text-6xl font-semibold tracking-wider text-pure-white uppercase leading-tight">
+            Munaaya &amp; Joko
+          </h2>
+          <p class="mt-3 text-base font-medium text-pure-white/95 tracking-wide">
+            Siti Munaaya Safitri &amp; Joko Santoso
+          </p>
+          <div class="mt-5 inline-flex items-center gap-3 px-5 py-2 rounded-full bg-pure-white/10 backdrop-blur-md border border-pure-white/20">
+            <i class="bi bi-calendar-heart text-ice-blue"></i>
+            <span class="font-accent-label text-[11px] text-pure-white">26 Desember 2026</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT PANEL: MOBILE INVITATION CONTAINER (420px on Desktop) -->
+    <main class="w-full lg:w-[420px] xl:w-[430px] shrink-0 bg-pure-white lg:border-l lg:border-cool-mist shadow-2xl relative overflow-x-clip">
+
+      <!-- =====================================================
+           SECTION 2: SALAM PEMBUKA & KUTIPAN / DOA (WHITE)
+      ====================================================== -->
+      <section
+        id="section-greeting"
+        class="bg-pure-white px-6 py-16 text-center border-b border-cool-mist"
+      >
+        <div data-aos="fade-up" data-aos-duration="1500">
+          <span class="inline-block font-accent-label text-[10px] font-semibold text-studio-cerulean bg-ice-blue px-4 py-1.5 rounded-full mb-4">
+            Salam Pembuka
+          </span>
+          <h2 class="font-serif text-3xl font-semibold text-obsidian-ink mb-4 leading-snug">
+            Assalamu&rsquo;alaikum Warahmatullahi Wabarakatuh
+          </h2>
+          <p class="text-sm font-light text-muted-slate leading-relaxed mb-8">
+            Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan acara pernikahan putra-putri kami.
+          </p>
+        </div>
+
+        <div
+          data-aos="zoom-in"
+          data-aos-duration="1800"
+          class="bg-crisp-alabaster border border-cool-mist rounded-2xl p-6 text-center"
+        >
+          <i class="bi bi-quote text-2xl text-studio-cerulean mb-2 block"></i>
+          <p class="text-lg leading-loose text-obsidian-ink font-medium mb-4" dir="rtl" lang="ar">
+            وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً
+          </p>
+          <p class="text-xs text-charcoal-fabric leading-relaxed italic font-light">
+            &ldquo;Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan-pasangan dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.&rdquo;
+          </p>
+          <p class="mt-3 font-accent-label text-[10px] font-semibold text-studio-cerulean">
+            QS. Ar-Rum : 21
+          </p>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 3: HITUNG MUNDUR / COUNTDOWN (BLUE - #0088CC)
+      ====================================================== -->
+      <section
+        id="section-countdown"
+        class="bg-studio-cerulean text-pure-white px-6 py-16 text-center"
+      >
+        <div data-aos="fade-down" data-aos-duration="1500">
+          <span class="font-accent-label text-[10px] text-pure-white/90 border border-pure-white/30 px-4 py-1.5 rounded-full inline-block mb-4">
+            Save The Date
+          </span>
+          <h2 class="font-serif text-4xl font-semibold text-pure-white mb-2">
+            Menuju Hari Bahagia
+          </h2>
+          <p class="text-xs font-light text-pure-white/85 mb-8 tracking-wide">
+            Sabtu, 26 Desember 2026 &bull; 08.00 WIB
+          </p>
+        </div>
+
+        <div
+          data-aos="fade-up"
+          data-aos-duration="1800"
+          class="grid grid-cols-4 gap-2.5 max-w-sm mx-auto"
+        >
+          <div class="bg-pure-white/15 backdrop-blur-sm border border-pure-white/25 rounded-xl py-3.5 px-2">
+            <div id="cd-days" class="font-serif text-3xl font-semibold text-pure-white">00</div>
+            <div class="font-accent-label text-[9px] text-pure-white/85 mt-1">Hari</div>
+          </div>
+          <div class="bg-pure-white/15 backdrop-blur-sm border border-pure-white/25 rounded-xl py-3.5 px-2">
+            <div id="cd-hours" class="font-serif text-3xl font-semibold text-pure-white">00</div>
+            <div class="font-accent-label text-[9px] text-pure-white/85 mt-1">Jam</div>
+          </div>
+          <div class="bg-pure-white/15 backdrop-blur-sm border border-pure-white/25 rounded-xl py-3.5 px-2">
+            <div id="cd-minutes" class="font-serif text-3xl font-semibold text-pure-white">00</div>
+            <div class="font-accent-label text-[9px] text-pure-white/85 mt-1">Menit</div>
+          </div>
+          <div class="bg-pure-white/15 backdrop-blur-sm border border-pure-white/25 rounded-xl py-3.5 px-2">
+            <div id="cd-seconds" class="font-serif text-3xl font-semibold text-pure-white">00</div>
+            <div class="font-accent-label text-[9px] text-pure-white/85 mt-1">Detik</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 4: PROFIL MEMPELAI (CRISP ALABASTER - #F6F8FA)
+      ====================================================== -->
+      <section
+        id="section-couple"
+        class="bg-crisp-alabaster px-6 py-16 text-center border-b border-cool-mist"
+      >
+        <div data-aos="fade-up" data-aos-duration="1500" class="mb-10">
+          <span class="inline-block font-accent-label text-[10px] font-semibold text-studio-cerulean bg-ice-blue px-4 py-1.5 rounded-full mb-3">
+            Mempelai
+          </span>
+          <h2 class="font-serif text-4xl font-semibold text-obsidian-ink">
+            Pasangan Mempelai
+          </h2>
+        </div>
+
+        <!-- Mempelai Wanita -->
+        <div
+          data-aos="fade-right"
+          data-aos-duration="1700"
+          class="bg-pure-white border border-cool-mist rounded-2xl p-6 mb-6 shadow-sm"
+        >
+          <div class="w-36 h-36 mx-auto mb-5 rounded-full overflow-hidden border-4 border-ice-blue bg-ice-blue">
+            <img
+              src="assets/img/bride.png"
+              alt="Siti Munaaya Safitri"
+              class="w-full h-full object-cover object-top"
+            />
+          </div>
+          <span class="font-accent-label text-[10px] font-semibold text-studio-cerulean">Mempelai Wanita</span>
+          <h3 class="font-serif text-2xl font-semibold text-obsidian-ink mt-1.5 mb-2 tracking-wide">
+            SITI MUNAAYA SAFITRI
+          </h3>
+          <p class="text-xs text-charcoal-fabric font-medium leading-relaxed">
+            Putri Bp. Ariyanto Setiawan<br />
+            Ibu. Waginah
+          </p>
+          <p class="text-xs font-light text-muted-slate mt-2 leading-relaxed">
+            <i class="bi bi-geo-alt text-studio-cerulean mr-1"></i>
+            Banaran, RT 02/RW 01, Pugeran, Karangdowo, Klaten
+          </p>
+        </div>
+
+        <!-- Ampersand Divider -->
+        <div data-aos="zoom-in" data-aos-duration="1500" class="my-4">
+          <span class="font-serif italic text-4xl text-studio-cerulean">&amp;</span>
+        </div>
+
+        <!-- Mempelai Pria -->
+        <div
+          data-aos="fade-left"
+          data-aos-duration="1700"
+          class="bg-pure-white border border-cool-mist rounded-2xl p-6 mt-6 shadow-sm"
+        >
+          <div class="w-36 h-36 mx-auto mb-5 rounded-full overflow-hidden border-4 border-ice-blue bg-ice-blue">
+            <img
+              src="assets/img/groom.png"
+              alt="Joko Santoso"
+              class="w-full h-full object-cover object-top"
+            />
+          </div>
+          <span class="font-accent-label text-[10px] font-semibold text-studio-cerulean">Mempelai Pria</span>
+          <h3 class="font-serif text-2xl font-semibold text-obsidian-ink mt-1.5 mb-2 tracking-wide">
+            JOKO SANTOSO
+          </h3>
+          <p class="text-xs text-charcoal-fabric font-medium leading-relaxed">
+            Putra Bp. Suradi - Ibu Yatmi
+          </p>
+          <p class="text-xs font-light text-muted-slate mt-2 leading-relaxed">
+            <i class="bi bi-geo-alt text-studio-cerulean mr-1"></i>
+            Wonorejo 025/005 Temuwangi, Pedan, KLATEN
+          </p>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 5: CERITA CINTA / LOVE STORY (ICE BLUE - #E6F4FA)
+      ====================================================== -->
+      <section
+        id="section-lovestory"
+        class="bg-ice-blue px-6 py-16 border-b border-cool-mist"
+      >
+        <div data-aos="fade-up" data-aos-duration="1500" class="text-center mb-10">
+          <span class="inline-block font-accent-label text-[10px] font-semibold text-deep-ocean bg-pure-white px-4 py-1.5 rounded-full mb-3">
+            Our Journey
+          </span>
+          <h2 class="font-serif text-4xl font-semibold text-obsidian-ink">
+            Cerita Cinta
+          </h2>
+        </div>
+
+        <div class="space-y-5 relative before:absolute before:left-4 before:top-2 before:bottom-2 before:w-0.5 before:bg-studio-cerulean/30">
+          <!-- Stage 1 -->
+          <div data-aos="fade-up" data-aos-duration="1600" class="relative pl-10">
+            <span class="absolute left-2 top-1.5 w-4 h-4 rounded-full bg-studio-cerulean border-2 border-pure-white shadow"></span>
+            <div class="bg-pure-white border border-cool-mist rounded-xl p-5 shadow-sm">
+              <h3 class="font-serif text-xl font-semibold text-obsidian-ink mb-2">Awal Pertemuan</h3>
+              <p class="text-xs font-light text-charcoal-fabric leading-relaxed">
+                Tanpa sengaja, semesta mempertemukan kami lewat dunia maya, 31 Oktober 2025. Kami percaya bahwa setiap pertemuan adalah bagian dari takdir. Pada 8 November 2025, setelah perkenalan singkat melalui sosial media, kami memutuskan untuk bertemu secara langsung. Siapa sangka, pertemuan sederhana itu menjadi awal dari Cerita Kisah Cinta Kami.
+              </p>
+            </div>
+          </div>
+
+          <!-- Stage 2 -->
+          <div data-aos="fade-up" data-aos-duration="1700" class="relative pl-10">
+            <span class="absolute left-2 top-1.5 w-4 h-4 rounded-full bg-studio-cerulean border-2 border-pure-white shadow"></span>
+            <div class="bg-pure-white border border-cool-mist rounded-xl p-5 shadow-sm">
+              <h3 class="font-serif text-xl font-semibold text-obsidian-ink mb-2">Pendekatan</h3>
+              <p class="text-xs font-light text-charcoal-fabric leading-relaxed">
+                Kami hanyalah dua orang yang sekedar saling mengenal, tak banyak percakapan dan tak ada cerita panjang. Katanya cinta tumbuh dengan kebersamaan. Seiring berjalannya waktu, kami semakin dekat. Memang tidak ada kata Pacaran, tapi Tuhan mentakdirkan kita untuk bersama. Tepat 8 Desember 2025, beliau datang kerumah dan bertemu orang tua saya. Kalimat simpelnya &ldquo;Ingin melamar saya&rdquo;.
+              </p>
+            </div>
+          </div>
+
+          <!-- Stage 3 -->
+          <div data-aos="fade-up" data-aos-duration="1800" class="relative pl-10">
+            <span class="absolute left-2 top-1.5 w-4 h-4 rounded-full bg-studio-cerulean border-2 border-pure-white shadow"></span>
+            <div class="bg-pure-white border border-cool-mist rounded-xl p-5 shadow-sm">
+              <h3 class="font-serif text-xl font-semibold text-obsidian-ink mb-2">Lamaran</h3>
+              <p class="text-xs font-light text-charcoal-fabric leading-relaxed">
+                Pada sebuah pesan yang tidak pernah disangka, hingga akhirnya membawa kami pada sebuah ikatan suci yang kami impikan. Tepat di tanggal 29 Maret 2026, pertemuan dua keluarga menjadi langkah awal kami memilih untuk saling menjaga, mulai dari detik ini hingga selamanya.
+              </p>
+            </div>
+          </div>
+
+          <!-- Stage 4 -->
+          <div data-aos="fade-up" data-aos-duration="1900" class="relative pl-10">
+            <span class="absolute left-2 top-1.5 w-4 h-4 rounded-full bg-deep-ocean border-2 border-pure-white shadow"></span>
+            <div class="bg-pure-white border border-cool-mist rounded-xl p-5 shadow-sm">
+              <h3 class="font-serif text-xl font-semibold text-obsidian-ink mb-2">Pernikahan</h3>
+              <p class="text-xs font-light text-charcoal-fabric leading-relaxed">
+                Percayalah, bukan karena bertemu kami berjodoh, tapi karena berjodohlah kami di pertemukan. Kami memutuskan untuk mengikrarkan Janji Suci Pernikahan kami di tanggal 26 Desember 2026. Sebagaimana yang pernah dikatakan Ali Bin Abi Thalib &ldquo;Apa yang menjadi takdirmu, akan menentukan jalannya untuk Menemukan mu&rdquo;.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 6: GALERI FOTO (PURE WHITE - NO CROP MASONRY, 7 PHOTOS)
+      ====================================================== -->
+      <section
+        id="section-gallery"
+        class="bg-pure-white px-5 py-16 border-b border-cool-mist"
+      >
+        <div data-aos="fade-up" data-aos-duration="1500" class="text-center mb-8">
+          <span class="inline-block font-accent-label text-[10px] font-semibold text-studio-cerulean bg-ice-blue px-4 py-1.5 rounded-full mb-3">
+            Moments
+          </span>
+          <h2 class="font-serif text-4xl font-semibold text-obsidian-ink">
+            Galeri Foto
+          </h2>
+          <p class="text-xs font-light text-muted-slate mt-2">
+            Ketuk foto untuk melihat ukuran penuh
+          </p>
+        </div>
+
+        <!-- Symmetrical Gallery: 1 Featured Full-Width + 6 Photos in 2-Column Grid (w-full h-auto, no crop) -->
+        <div class="space-y-2.5">
+          <!-- Featured Photo (Full Width) -->
+          <div data-aos="zoom-in" data-aos-duration="1500">
+            <img
+              src="assets/img/1.jpg"
+              alt="Galeri 1"
+              class="gallery-item w-full h-auto rounded-xl border border-cool-mist cursor-pointer hover:opacity-90 transition-opacity"
+            />
+          </div>
+
+          <!-- 6 Remaining Photos in Balanced 2-Column Grid -->
+          <div class="grid grid-cols-2 gap-2.5 items-start">
+            <div data-aos="zoom-in" data-aos-duration="1600">
+              <img
+                src="assets/img/2.jpg"
+                alt="Galeri 2"
+                class="gallery-item w-full h-auto rounded-xl border border-cool-mist cursor-pointer hover:opacity-90 transition-opacity"
+              />
+            </div>
+            <div data-aos="zoom-in" data-aos-duration="1700">
+              <img
+                src="assets/img/3.jpg"
+                alt="Galeri 3"
+                class="gallery-item w-full h-auto rounded-xl border border-cool-mist cursor-pointer hover:opacity-90 transition-opacity"
+              />
+            </div>
+            <div data-aos="zoom-in" data-aos-duration="1600">
+              <img
+                src="assets/img/5.jpeg"
+                alt="Galeri 5"
+                class="gallery-item w-full h-auto rounded-xl border border-cool-mist cursor-pointer hover:opacity-90 transition-opacity"
+              />
+            </div>
+            <div data-aos="zoom-in" data-aos-duration="1700">
+              <img
+                src="assets/img/6.jpeg"
+                alt="Galeri 6"
+                class="gallery-item w-full h-auto rounded-xl border border-cool-mist cursor-pointer hover:opacity-90 transition-opacity"
+              />
+            </div>
+            <div data-aos="zoom-in" data-aos-duration="1800">
+              <img
+                src="assets/img/7.jpeg"
+                alt="Galeri 7"
+                class="gallery-item w-full h-auto rounded-xl border border-cool-mist cursor-pointer hover:opacity-90 transition-opacity"
+              />
+            </div>
+            <div data-aos="zoom-in" data-aos-duration="1900">
+              <img
+                src="assets/img/8.jpeg"
+                alt="Galeri 8"
+                class="gallery-item w-full h-auto rounded-xl border border-cool-mist cursor-pointer hover:opacity-90 transition-opacity"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 7: DETAIL ACARA (BLUE - #0088CC) & LIVE STREAMING (RED)
+      ====================================================== -->
+      <section
+        id="section-event"
+        class="bg-studio-cerulean text-pure-white px-6 py-16 text-center"
+      >
+        <div data-aos="fade-up" data-aos-duration="1500" class="mb-8">
+          <span class="font-accent-label text-[10px] text-pure-white/90 border border-pure-white/30 px-4 py-1.5 rounded-full inline-block mb-3">
+            Wedding Event
+          </span>
+          <h2 class="font-serif text-4xl font-semibold text-pure-white">
+            Waktu &amp; Tempat
+          </h2>
+        </div>
+
+        <div class="space-y-5">
+          <!-- Ijab Qabul -->
+          <div
+            data-aos="fade-right"
+            data-aos-duration="1700"
+            class="bg-pure-white text-charcoal-fabric rounded-2xl p-6 shadow-md"
+          >
+            <span class="inline-block bg-ice-blue text-deep-ocean font-accent-label text-[10px] font-semibold px-4 py-1.5 rounded-full mb-4">
+              IJAB QABUL
+            </span>
+            <div class="space-y-2 text-xs">
+              <p class="font-semibold text-obsidian-ink text-sm">
+                <i class="bi bi-calendar-event text-studio-cerulean mr-1.5"></i>
+                Sabtu, 26 Desember 2026
+              </p>
+              <p class="text-muted-slate">
+                <i class="bi bi-clock text-studio-cerulean mr-1.5"></i>
+                Pukul : 08.00 WIB
+              </p>
+              <p class="text-charcoal-fabric leading-relaxed pt-1">
+                <i class="bi bi-geo-alt text-studio-cerulean mr-1.5"></i>
+                Gedung KPN Guru Karangdowo<br />
+                (Banaran, Pugeran, Karangdowo)
+              </p>
+            </div>
+          </div>
+
+          <!-- Resepsi -->
+          <div
+            data-aos="fade-left"
+            data-aos-duration="1700"
+            class="bg-pure-white text-charcoal-fabric rounded-2xl p-6 shadow-md"
+          >
+            <span class="inline-block bg-ice-blue text-deep-ocean font-accent-label text-[10px] font-semibold px-4 py-1.5 rounded-full mb-4">
+              RESEPSI
+            </span>
+            <div class="space-y-2 text-xs">
+              <p class="font-semibold text-obsidian-ink text-sm">
+                <i class="bi bi-calendar-event text-studio-cerulean mr-1.5"></i>
+                Sabtu, 26 Desember 2026
+              </p>
+              <p class="text-muted-slate">
+                <i class="bi bi-clock text-studio-cerulean mr-1.5"></i>
+                Pukul : 09.00 WIB
+              </p>
+              <p class="text-charcoal-fabric leading-relaxed pt-1">
+                <i class="bi bi-geo-alt text-studio-cerulean mr-1.5"></i>
+                Gedung KPN Guru Karangdowo<br />
+                (Banaran, Pugeran, Karangdowo)
+              </p>
+            </div>
+          </div>
+
+          <!-- Live Streaming (Red Theme + YouTube & Vendor Logo Placeholders) -->
+          <div
+            data-aos="zoom-in"
+            data-aos-duration="1800"
+            class="bg-gradient-to-br from-red-600 to-red-700 border border-red-400/40 rounded-2xl p-6 text-pure-white shadow-lg"
+          >
+            <div class="inline-flex items-center gap-2 bg-pure-white/15 px-3.5 py-1 rounded-full mb-3">
+              <span class="w-2 h-2 rounded-full bg-pure-white animate-pulse"></span>
+              <span class="font-accent-label text-[10px] font-semibold">Live Streaming</span>
+            </div>
+
+            <h3 class="font-serif text-2xl font-semibold mb-2">Siaran Langsung</h3>
+            <p class="text-xs font-light text-pure-white/90 leading-relaxed mb-5">
+              Bagi keluarga dan sahabat yang berhalangan hadir, dapat menyaksikan momen bahagia kami secara daring.
+            </p>
+
+            <!-- Placeholders for YouTube Logo & Live Vendor Logo -->
+            <div class="flex items-center justify-center gap-4 mb-5">
+              <div class="bg-pure-white/95 rounded-xl px-3 py-2 flex items-center justify-center h-12 min-w-[100px] shadow-sm">
+                <img
+                  src="assets/img/logo-youtube.png"
+                  alt="Logo YouTube"
+                  class="max-h-7 w-auto object-contain"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+                />
+                <span class="hidden items-center gap-1.5 text-red-600 font-semibold text-[11px]">
+                  <i class="bi bi-youtube text-base"></i> YouTube
+                </span>
+              </div>
+              <div class="bg-pure-white/95 rounded-xl px-3 py-2 flex items-center justify-center h-12 min-w-[100px] shadow-sm">
+                <img
+                  src="assets/img/logo-vendor-live.png"
+                  alt="Logo Vendor Live"
+                  class="max-h-7 w-auto object-contain"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+                />
+                <span class="hidden items-center gap-1.5 text-charcoal-fabric font-medium text-[10px]">
+                  <i class="bi bi-camera-video text-sm text-red-600"></i> Vendor Live
+                </span>
+              </div>
+            </div>
+
+            <a
+              href="https://www.youtube.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 bg-pure-white hover:bg-crisp-alabaster text-red-600 font-accent-label text-[11px] font-semibold px-6 py-3 rounded-full shadow transition-colors"
+            >
+              <i class="bi bi-play-circle-fill text-sm"></i>
+              <span>Tonton Live Streaming</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 8: PETA LOKASI / MAPS (CRISP ALABASTER - #F6F8FA)
+      ====================================================== -->
+      <section
+        id="section-maps"
+        class="bg-crisp-alabaster px-6 py-16 text-center border-b border-cool-mist"
+      >
+        <div data-aos="fade-up" data-aos-duration="1500" class="mb-6">
+          <span class="inline-block font-accent-label text-[10px] font-semibold text-studio-cerulean bg-ice-blue px-4 py-1.5 rounded-full mb-3">
+            Location
+          </span>
+          <h2 class="font-serif text-4xl font-semibold text-obsidian-ink mb-2">
+            Peta Lokasi
+          </h2>
+          <p class="text-xs font-light text-muted-slate leading-relaxed">
+            Gedung KPN Guru Karangdowo<br />
+            Banaran, Pugeran, Karangdowo, Klaten
+          </p>
+        </div>
+
+        <div
+          data-aos="zoom-in"
+          data-aos-duration="1800"
+          class="rounded-2xl overflow-hidden border border-cool-mist shadow-sm bg-pure-white mb-6"
+        >
+          <iframe
+            title="Peta Lokasi Gedung KPN Guru Karangdowo"
+            src="https://www.google.com/maps?q=Gedung+KPN+Guru+Karangdowo+Klaten&output=embed"
+            class="w-full h-56 border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+
+        <a
+          data-aos="fade-up"
+          data-aos-duration="1600"
+          href="https://www.google.com/maps/search/?api=1&query=Gedung+KPN+Guru+Karangdowo+Banaran+Pugeran+Karangdowo+Klaten"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 bg-deep-ocean hover:bg-studio-cerulean text-pure-white font-accent-label text-[11px] font-semibold px-7 py-3.5 rounded-full shadow transition-colors"
+        >
+          <i class="bi bi-map"></i>
+          <span>Lihat Maps</span>
+        </a>
+      </section>
+
+      <!-- =====================================================
+           SECTION 9: AMPLOP DIGITAL / WEDDING GIFT (ICE BLUE - #E6F4FA)
+      ====================================================== -->
+      <section
+        id="section-gift"
+        class="bg-ice-blue px-6 py-16 text-center border-b border-cool-mist"
+      >
+        <div data-aos="fade-up" data-aos-duration="1500" class="mb-8">
+          <span class="inline-block font-accent-label text-[10px] font-semibold text-deep-ocean bg-pure-white px-4 py-1.5 rounded-full mb-3">
+            Wedding Gift
+          </span>
+          <h2 class="font-serif text-4xl font-semibold text-obsidian-ink mb-2">
+            Amplop Digital
+          </h2>
+          <p class="text-xs font-light text-muted-slate leading-relaxed">
+            Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan tanda kasih, Anda dapat memberi kado secara cashless.
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Card 1: Bank BRI with Logo Placeholder -->
+          <div
+            data-aos="fade-up"
+            data-aos-duration="1700"
+            class="bg-pure-white border border-cool-mist rounded-2xl p-5 shadow-sm text-left"
+          >
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2.5">
+                <img
+                  src="assets/img/logo-bri.png"
+                  alt="Logo Bank BRI"
+                  class="h-6 w-auto object-contain"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';"
+                />
+                <span class="hidden font-accent-label text-[11px] font-semibold text-deep-ocean">BANK BRI</span>
+              </div>
+              <i class="bi bi-credit-card-2-front text-xl text-studio-cerulean"></i>
+            </div>
+            <p class="text-xs text-muted-slate">Nomor Rekening</p>
+            <p class="font-accent text-base font-semibold text-obsidian-ink tracking-wider my-1">
+              1234 0100 5678 531
+            </p>
+            <p class="text-xs text-charcoal-fabric mb-4">a.n. Siti Munaaya Safitri</p>
+            <button
+              type="button"
+              data-copy="123401005678531"
+              class="btn-copy w-full inline-flex items-center justify-center gap-2 bg-deep-ocean hover:bg-studio-cerulean text-pure-white font-accent-label text-[10px] font-semibold py-2.5 rounded-xl transition-colors cursor-pointer"
+            >
+              <i class="bi bi-copy"></i>
+              <span>Salin Rekening</span>
+            </button>
+          </div>
+
+          <!-- Card 2: E-Wallet DANA with Logo Placeholder -->
+          <div
+            data-aos="fade-up"
+            data-aos-duration="1900"
+            class="bg-pure-white border border-cool-mist rounded-2xl p-5 shadow-sm text-left"
+          >
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2.5">
+                <img
+                  src="assets/img/logo-dana.png"
+                  alt="Logo DANA"
+                  class="h-6 w-auto object-contain"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';"
+                />
+                <span class="hidden font-accent-label text-[11px] font-semibold text-deep-ocean">DANA / E-WALLET</span>
+              </div>
+              <i class="bi bi-wallet2 text-xl text-studio-cerulean"></i>
+            </div>
+            <p class="text-xs text-muted-slate">Nomor E-Wallet</p>
+            <p class="font-accent text-base font-semibold text-obsidian-ink tracking-wider my-1">
+              0812 3456 7890
+            </p>
+            <p class="text-xs text-charcoal-fabric mb-4">a.n. Joko Santoso</p>
+            <button
+              type="button"
+              data-copy="081234567890"
+              class="btn-copy w-full inline-flex items-center justify-center gap-2 bg-deep-ocean hover:bg-studio-cerulean text-pure-white font-accent-label text-[10px] font-semibold py-2.5 rounded-xl transition-colors cursor-pointer"
+            >
+              <i class="bi bi-copy"></i>
+              <span>Salin Nomor</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 10: PENUTUP & VENDOR FOOTER (CHARCOAL FABRIC - #232024)
+      ====================================================== -->
+      <footer
+        id="section-closing"
+        class="bg-charcoal-fabric text-pure-white px-6 py-16 text-center"
+      >
+        <div data-aos="fade-up" data-aos-duration="1600">
+          <i class="bi bi-heart-fill text-studio-cerulean text-xl mb-4 block"></i>
+          <p class="text-xs font-light text-pure-white/85 leading-relaxed mb-6">
+            Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kami. Atas kehadiran dan doa restunya, kami ucapkan terima kasih.
+          </p>
+          <p class="text-xs text-pure-white/75 italic mb-6">
+            Wassalamu&rsquo;alaikum Warahmatullahi Wabarakatuh
+          </p>
+          <div class="border-t border-pure-white/15 pt-6 mb-10">
+            <p class="font-accent-label text-[10px] text-pure-white/60 mb-2">Kami yang berbahagia,</p>
+            <h2 class="font-serif text-3xl font-semibold text-pure-white">
+              Siti Munaaya Safitri &amp; Joko Santoso
+            </h2>
+          </div>
+
+          <!-- Vendor Undangan Placeholder (Edit logo & nama di sini) -->
+          <div class="border-t border-pure-white/10 pt-6 flex flex-col items-center justify-center gap-2">
+            <img
+              src="assets/img/logo-vendor.png"
+              alt="Logo Vendor Undangan"
+              class="h-8 w-auto object-contain opacity-90"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+            />
+            <span class="hidden items-center justify-center w-9 h-9 rounded-full border border-pure-white/25 text-pure-white/60 text-xs">
+              <i class="bi bi-stars"></i>
+            </span>
+            <p class="font-accent-label text-[10px] text-pure-white/65 mt-1">
+              <!-- Edit Nama Vendor Undangan di bawah ini -->
+              Nama Vendor Undangan
+            </p>
+          </div>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- LIGHTBOX MODAL FOR GALLERY -->
+  <div
+    id="gallery-lightbox"
+    class="fixed inset-0 z-50 hidden bg-obsidian-ink/90 backdrop-blur-sm flex items-center justify-center p-4"
+  >
+    <button
+      id="lightbox-close"
+      type="button"
+      aria-label="Tutup"
+      class="absolute top-5 right-5 w-10 h-10 rounded-full bg-pure-white/15 hover:bg-pure-white/25 text-pure-white flex items-center justify-center text-xl cursor-pointer"
+    >
+      <i class="bi bi-x-lg"></i>
+    </button>
+    <img
+      id="lightbox-img"
+      src=""
+      alt="Preview Galeri"
+      class="max-w-full max-h-[88vh] w-auto h-auto rounded-xl shadow-2xl"
+    />
+  </div>
+
+  <!-- TOAST NOTIFICATION FOR COPY -->
+  <div
+    id="copy-toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-obsidian-ink text-pure-white text-xs font-medium px-5 py-3 rounded-full shadow-xl border border-pure-white/15 flex items-center gap-2"
+  >
+    <i class="bi bi-check-circle-fill text-studio-cerulean"></i>
+    <span>Nomor berhasil disalin!</span>
+  </div>
+
+  <!-- BACKGROUND MUSIC -->
+  <audio id="bg-music" src="assets/music/simplyblue.mp3" loop preload="auto"></audio>
+
+  <!-- FLOATING MUSIC TOGGLE BUTTON (HIDDEN UNTIL INVITATION OPENED) -->
+  <button
+    id="btn-music-toggle"
+    type="button"
+    aria-label="Putar / Jeda Musik"
+    class="fixed bottom-5 right-5 z-40 hidden w-11 h-11 rounded-full bg-deep-ocean hover:bg-studio-cerulean text-pure-white shadow-lg border border-pure-white/25 flex items-center justify-center transition-all duration-300 cursor-pointer"
+  >
+    <i id="music-icon" class="bi bi-music-note-beamed text-lg animate-pulse"></i>
+  </button>
+
+  <!-- AOS JS -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <!-- MAIN APPLICATION SCRIPT -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Initialize AOS
+      AOS.init({
+        once: false,
+        offset: 60,
+        easing: 'ease-out-cubic',
+      });
+
+      // 2. Full-Screen Cover Lock, Open Invitation & Background Music
+      const coverOverlay = document.getElementById('cover-overlay');
+      const openButtons = document.querySelectorAll('.btn-open-invitation');
+      const sectionGreeting = document.getElementById('section-greeting');
+      const bgMusic = document.getElementById('bg-music');
+      const btnMusicToggle = document.getElementById('btn-music-toggle');
+      const musicIcon = document.getElementById('music-icon');
+
+      openButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          // Unlock scroll on html & body
+          document.documentElement.classList.remove('overflow-hidden');
+          document.body.classList.remove('overflow-hidden');
+
+          // Play background music & show floating toggle button
+          if (bgMusic) {
+            bgMusic.play().catch(() => {});
+          }
+          if (btnMusicToggle) {
+            btnMusicToggle.classList.remove('hidden');
+          }
+
+          // Fade out full-screen cover overlay
+          coverOverlay.classList.add('opacity-0', 'pointer-events-none');
+          setTimeout(() => {
+            coverOverlay.classList.add('hidden');
+            sectionGreeting.scrollIntoView({ behavior: 'smooth' });
+            AOS.refresh();
+          }, 500);
+        });
+      });
+
+      if (btnMusicToggle && bgMusic) {
+        btnMusicToggle.addEventListener('click', () => {
+          if (bgMusic.paused) {
+            bgMusic.play().catch(() => {});
+            musicIcon.className = 'bi bi-music-note-beamed text-lg animate-pulse';
+          } else {
+            bgMusic.pause();
+            musicIcon.className = 'bi bi-volume-mute-fill text-lg';
+          }
+        });
+      }
+
+      // 3. Desktop Left Panel Auto-Slideshow
+      const slides = document.querySelectorAll('#desktop-slideshow .showcase-slide');
+      const indicator = document.getElementById('slideshow-indicator');
+      let currentSlide = 0;
+
+      if (slides.length > 0) {
+        setInterval(() => {
+          slides[currentSlide].classList.remove('active');
+          currentSlide = (currentSlide + 1) % slides.length;
+          slides[currentSlide].classList.add('active');
+          if (indicator) {
+            const num = String(currentSlide + 1).padStart(2, '0');
+            const total = String(slides.length).padStart(2, '0');
+            indicator.textContent = `${num} / ${total}`;
+          }
+        }, 4500);
+      }
+
+      // 4. Real-Time Countdown to Saturday, 26 December 2026 08:00 WIB
+      const targetDate = new Date('2026-12-26T08:00:00+07:00').getTime();
+      const elDays = document.getElementById('cd-days');
+      const elHours = document.getElementById('cd-hours');
+      const elMinutes = document.getElementById('cd-minutes');
+      const elSeconds = document.getElementById('cd-seconds');
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = targetDate - now;
+
+        if (diff <= 0) {
+          elDays.textContent = '00';
+          elHours.textContent = '00';
+          elMinutes.textContent = '00';
+          elSeconds.textContent = '00';
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        elDays.textContent = String(days).padStart(2, '0');
+        elHours.textContent = String(hours).padStart(2, '0');
+        elMinutes.textContent = String(minutes).padStart(2, '0');
+        elSeconds.textContent = String(seconds).padStart(2, '0');
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // 5. Gallery Lightbox
+      const lightbox = document.getElementById('gallery-lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxClose = document.getElementById('lightbox-close');
+      const galleryItems = document.querySelectorAll('.gallery-item');
+
+      galleryItems.forEach((img) => {
+        img.addEventListener('click', () => {
+          lightboxImg.src = img.src;
+          lightbox.classList.remove('hidden');
+        });
+      });
+
+      lightboxClose.addEventListener('click', () => {
+        lightbox.classList.add('hidden');
+      });
+
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) {
+          lightbox.classList.add('hidden');
+        }
+      });
+
+      // 6. Copy to Clipboard for Wedding Gift
+      const copyButtons = document.querySelectorAll('.btn-copy');
+      const copyToast = document.getElementById('copy-toast');
+      let toastTimeout;
+
+      copyButtons.forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const textToCopy = btn.getAttribute('data-copy');
+          try {
+            await navigator.clipboard.writeText(textToCopy);
+            copyToast.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+              copyToast.classList.add('hidden');
+            }, 2500);
+          } catch (err) {
+            const tempInput = document.createElement('input');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            copyToast.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+              copyToast.classList.add('hidden');
+            }, 2500);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
