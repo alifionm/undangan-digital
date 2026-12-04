@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generator Tamu Agung Multimedia Invitation</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Prevent Flash of Wrong Theme -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem("am_theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add("dark");
+      }
+    })();
+  </script>
+</head>
+<body
+  class="font-sans antialiased bg-slate-100 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-200 selection:bg-indigo-500/20 selection:text-indigo-700 dark:selection:text-indigo-300"
+>
+  <div class="max-w-3xl mx-auto px-4 py-6 sm:py-10 space-y-6 pb-20">
+    <!-- Header -->
+    <header
+      class="bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl p-5 sm:p-6 shadow-sm flex items-center justify-between gap-4"
+    >
+      <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
+        <!-- Logo Vendor -->
+        <div
+          class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-slate-100 dark:bg-slate-700/70 border border-slate-200 dark:border-slate-600 flex items-center justify-center overflow-hidden shrink-0 p-1.5"
+        >
+          <img
+            src="logo-vendor.png"
+            alt="Logo Agung Multimedia"
+            class="w-full h-full object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          />
+          <!-- Fallback icon jika logo-vendor.png belum tersedia -->
+          <div class="hidden text-indigo-600 dark:text-indigo-400 font-bold text-lg tracking-tight">
+            AM
+          </div>
+        </div>
+
+        <div class="min-w-0">
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white leading-snug">
+            Generator Tamu Agung Multimedia Invitation
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+            Buat tautan & pesan undangan WhatsApp personal secara massal dengan cepat.
+          </p>
+        </div>
+      </div>
+
+      <!-- Dark / Light Mode Toggle -->
+      <button
+        type="button"
+        id="themeToggleBtn"
+        aria-label="Ubah Tema Gelap atau Terang"
+        title="Ubah Mode Gelap / Terang"
+        class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-700/80 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-600/70 transition-colors shrink-0 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+      >
+        <!-- Sun Icon (shown in Dark Mode) -->
+        <svg
+          id="iconSun"
+          class="w-5 h-5 hidden dark:block text-amber-400"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+          />
+        </svg>
+        <!-- Moon Icon (shown in Light Mode) -->
+        <svg
+          id="iconMoon"
+          class="w-5 h-5 block dark:hidden text-slate-700"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+          />
+        </svg>
+      </button>
+    </header>
+
+    <!-- Main Form Card -->
+    <section
+      aria-label="Pengaturan Undangan"
+      class="bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl p-5 sm:p-6 shadow-sm space-y-6"
+    >
+      <!-- Step 1: Base URL -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <label for="baseUrl" class="text-sm font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+            <span
+              class="w-5 h-5 rounded-full bg-indigo-50 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 text-xs font-bold inline-flex items-center justify-center"
+              >1</span
+            >
+            Link Undangan Dasar
+          </label>
+          <button
+            type="button"
+            id="pasteUrlBtn"
+            class="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline"
+          >
+            Tempel Link
+          </button>
+        </div>
+
+        <input
+          type="url"
+          id="baseUrl"
+          placeholder="Masukkan Link Undangan Dasar Anda"
+          autocomplete="off"
+          class="w-full rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-300/90 dark:border-slate-700 px-3.5 py-2.5 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition"
+        />
+      </div>
+
+      <hr class="border-slate-200/70 dark:border-slate-700/70" />
+
+      <!-- Step 2: Message Template -->
+      <div class="space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label for="messageTemplate" class="text-sm font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+            <span
+              class="w-5 h-5 rounded-full bg-indigo-50 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 text-xs font-bold inline-flex items-center justify-center"
+              >2</span
+            >
+            Template Pesan WhatsApp
+          </label>
+
+          <!-- Quick Insert Variable Chips -->
+          <div class="flex items-center gap-1.5">
+            <span class="text-xs text-slate-400 dark:text-slate-500 mr-0.5">Sisipkan:</span>
+            <button
+              type="button"
+              data-insert="[nama]"
+              class="insert-tag-btn px-2 py-1 text-xs font-medium rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-600 dark:bg-slate-700/80 dark:hover:bg-indigo-500/20 dark:text-slate-300 dark:hover:text-indigo-300 border border-slate-200/80 dark:border-slate-600 transition"
+            >
+              + [nama]
+            </button>
+            <button
+              type="button"
+              data-insert="[link]"
+              class="insert-tag-btn px-2 py-1 text-xs font-medium rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-600 dark:bg-slate-700/80 dark:hover:bg-indigo-500/20 dark:text-slate-300 dark:hover:text-indigo-300 border border-slate-200/80 dark:border-slate-600 transition"
+            >
+              + [link]
+            </button>
+          </div>
+        </div>
+
+        <!-- Preset Buttons -->
+        <div class="grid grid-cols-3 gap-2" role="group" aria-label="Preset Template Pesan">
+          <button
+            type="button"
+            data-preset="islami"
+            class="btn-preset px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/60 transition"
+          >
+            Islami / Formal
+          </button>
+          <button
+            type="button"
+            data-preset="nasional"
+            class="btn-preset px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/60 transition"
+          >
+            Nasional / Umum
+          </button>
+          <button
+            type="button"
+            data-preset="santai"
+            class="btn-preset px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/60 transition"
+          >
+            Santai / Sahabat
+          </button>
+        </div>
+
+        <textarea
+          id="messageTemplate"
+          rows="6"
+          placeholder="Tulis pesan undangan dengan placeholder [nama] dan [link]..."
+          class="w-full rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-300/90 dark:border-slate-700 px-3.5 py-3 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition leading-relaxed"
+        ></textarea>
+        <p class="text-xs text-slate-500 dark:text-slate-400">
+          Gunakan <code class="font-mono text-indigo-600 dark:text-indigo-400">[nama]</code> untuk nama tamu dan
+          <code class="font-mono text-indigo-600 dark:text-indigo-400">[link]</code> untuk tautan personal.
+        </p>
+      </div>
+
+      <hr class="border-slate-200/70 dark:border-slate-700/70" />
+
+      <!-- Step 3: Guest List -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <label for="guestList" class="text-sm font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+            <span
+              class="w-5 h-5 rounded-full bg-indigo-50 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 text-xs font-bold inline-flex items-center justify-center"
+              >3</span
+            >
+            Daftar Nama Tamu
+          </label>
+          <span
+            id="liveGuestCounter"
+            class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300"
+          >
+            0 Tamu
+          </span>
+        </div>
+
+        <textarea
+          id="guestList"
+          rows="5"
+          placeholder="Masukkan daftar nama tamu, pisahkan setiap nama dengan baris baru (Enter)"
+          class="w-full rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-300/90 dark:border-slate-700 px-3.5 py-3 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition leading-relaxed"
+        ></textarea>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex flex-col sm:flex-row gap-3 pt-1">
+        <button
+          type="button"
+          id="generateBtn"
+          class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white font-semibold text-sm shadow-sm transition active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          Generate Daftar Undangan
+        </button>
+
+        <button
+          type="button"
+          id="resetBtn"
+          class="sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-200/80 dark:border-rose-500/25 font-medium text-sm transition active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-rose-500/30"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+            />
+          </svg>
+          Reset Data
+        </button>
+      </div>
+    </section>
+
+    <!-- Results Section -->
+    <section
+      id="resultsSection"
+      aria-live="polite"
+      hidden
+      class="bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4"
+    >
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+            Daftar Undangan Siap Kirim
+          </h2>
+          <span
+            id="totalCount"
+            class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-500/30"
+          >
+            0 Tamu
+          </span>
+        </div>
+
+        <!-- Search Filter -->
+        <div class="relative sm:w-60">
+          <svg
+            class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            type="text"
+            id="searchGuestInput"
+            placeholder="Cari nama tamu..."
+            class="w-full pl-9 pr-3 py-1.5 text-xs sm:text-sm rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition"
+          />
+        </div>
+      </div>
+
+      <div id="resultsList" class="space-y-3"></div>
+    </section>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div
+    id="resetModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 backdrop-blur-xs p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="resetModalTitle"
+  >
+    <div
+      class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4"
+    >
+      <div class="space-y-1.5">
+        <h3 id="resetModalTitle" class="text-base font-bold text-slate-900 dark:text-white">
+          Reset Semua Data?
+        </h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400">
+          Link undangan, daftar nama tamu, dan hasil generate akan dihapus dari halaman ini.
+        </p>
+      </div>
+      <div class="flex justify-end gap-2.5">
+        <button
+          type="button"
+          id="cancelResetBtn"
+          class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 transition"
+        >
+          Batal
+        </button>
+        <button
+          type="button"
+          id="confirmResetBtn"
+          class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white transition"
+        >
+          Ya, Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200"
+  >
+    <div
+      id="toastInner"
+      class="px-4 py-2.5 rounded-xl bg-slate-800 dark:bg-slate-700 text-white text-xs sm:text-sm font-medium shadow-lg border border-slate-700 dark:border-slate-600 flex items-center gap-2"
+    >
+      <span id="toastMessage">Pesan berhasil disalin</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEYS = {
+        baseUrl: "am_gen_base_url",
+        template: "am_gen_template",
+        guests: "am_gen_guests",
+        theme: "am_theme",
+      };
+
+      const PRESETS = {
+        islami: `Assalamu'alaikum Warahmatullahi Wabarakatuh.
+
+Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i *[nama]* untuk menghadiri acara pernikahan kami.
+
+Berikut link undangan lengkap untuk informasi waktu dan lokasi acara:
+[link]
+
+Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+
+Wassalamu'alaikum Warahmatullahi Wabarakatuh.`,
+
+        nasional: `Kepada Yth. Bapak/Ibu/Saudara/i *[nama]*,
+
+Dengan penuh rasa syukur dan kebahagiaan, kami mengundang Anda untuk hadir dalam acara pernikahan kami.
+
+Informasi lengkap mengenai acara dapat diakses melalui tautan berikut:
+[link]
+
+Kehadiran dan doa restu Anda merupakan kehormatan serta kebahagiaan bagi kami. Terima kasih.`,
+
+        santai: `Halo *[nama]*! 👋
+
+Kami mau mengundang kamu untuk datang ke acara pernikahan kami nih. Jangan lupa hadir dan ikut merayakan hari bahagia kami ya!
+
+Info lengkapnya bisa langsung cek di link ini:
+[link]
+
+Ditunggu kehadirannya! 😊`,
+      };
+
+      // DOM Elements
+      const themeToggleBtn = document.getElementById("themeToggleBtn");
+      const baseUrlInput = document.getElementById("baseUrl");
+      const pasteUrlBtn = document.getElementById("pasteUrlBtn");
+      const templateInput = document.getElementById("messageTemplate");
+      const guestListInput = document.getElementById("guestList");
+      const liveGuestCounter = document.getElementById("liveGuestCounter");
+      const generateBtn = document.getElementById("generateBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const resultsSection = document.getElementById("resultsSection");
+      const resultsList = document.getElementById("resultsList");
+      const totalCountBadge = document.getElementById("totalCount");
+      const searchGuestInput = document.getElementById("searchGuestInput");
+      const presetButtons = document.querySelectorAll(".btn-preset");
+      const insertTagButtons = document.querySelectorAll(".insert-tag-btn");
+
+      // Modal & Toast Elements
+      const resetModal = document.getElementById("resetModal");
+      const cancelResetBtn = document.getElementById("cancelResetBtn");
+      const confirmResetBtn = document.getElementById("confirmResetBtn");
+      const toastEl = document.getElementById("toast");
+      const toastMessageEl = document.getElementById("toastMessage");
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastMessageEl.textContent = message;
+        toastEl.classList.remove("opacity-0", "translate-y-2");
+        toastEl.classList.add("opacity-100", "translate-y-0");
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove("opacity-100", "translate-y-0");
+          toastEl.classList.add("opacity-0", "translate-y-2");
+        }, 2200);
+      }
+
+      // Theme Toggle
+      themeToggleBtn.addEventListener("click", () => {
+        const isDark = document.documentElement.classList.toggle("dark");
+        localStorage.setItem(STORAGE_KEYS.theme, isDark ? "dark" : "light");
+      });
+
+      // Paste URL helper
+      pasteUrlBtn.addEventListener("click", async () => {
+        try {
+          const text = await navigator.clipboard.readText();
+          if (text) {
+            baseUrlInput.value = text.trim();
+            saveToStorage();
+            showToast("Link berhasil ditempel");
+          }
+        } catch {
+          baseUrlInput.focus();
+          showToast("Silakan tempel link secara manual (Ctrl+V / Tempel)");
+        }
+      });
+
+      // Insert [nama] or [link] at cursor
+      insertTagButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tag = btn.dataset.insert;
+          const start = templateInput.selectionStart;
+          const end = templateInput.selectionEnd;
+          const current = templateInput.value;
+
+          templateInput.value = current.slice(0, start) + tag + current.slice(end);
+          templateInput.focus();
+          templateInput.setSelectionRange(start + tag.length, start + tag.length);
+          saveToStorage();
+        });
+      });
+
+      function parseGuests(rawText) {
+        return rawText
+          .split(/\r?\n/)
+          .map((line) => line.trim())
+          .filter((line) => line.length > 0);
+      }
+
+      function updateLiveGuestCounter() {
+        const count = parseGuests(guestListInput.value).length;
+        liveGuestCounter.textContent = `${count} Tamu`;
+      }
+
+      function saveToStorage() {
+        localStorage.setItem(STORAGE_KEYS.baseUrl, baseUrlInput.value);
+        localStorage.setItem(STORAGE_KEYS.template, templateInput.value);
+        localStorage.setItem(STORAGE_KEYS.guests, guestListInput.value);
+      }
+
+      function setActivePreset(presetKey) {
+        presetButtons.forEach((btn) => {
+          const active = btn.dataset.preset === presetKey;
+          btn.classList.toggle("border-indigo-500", active);
+          btn.classList.toggle("bg-indigo-50", active);
+          btn.classList.toggle("text-indigo-700", active);
+          btn.classList.toggle("dark:bg-indigo-500/20", active);
+          btn.classList.toggle("dark:text-indigo-300", active);
+          btn.classList.toggle("dark:border-indigo-400", active);
+        });
+      }
+
+      function loadInitialData() {
+        const params = new URLSearchParams(window.location.search);
+        const urlParam = params.get("url");
+
+        const savedUrl = localStorage.getItem(STORAGE_KEYS.baseUrl);
+        const savedTemplate = localStorage.getItem(STORAGE_KEYS.template);
+        const savedGuests = localStorage.getItem(STORAGE_KEYS.guests);
+
+        if (urlParam && urlParam.trim() !== "") {
+          baseUrlInput.value = urlParam.trim();
+        } else if (savedUrl) {
+          baseUrlInput.value = savedUrl;
+        }
+
+        if (savedTemplate !== null && savedTemplate.trim() !== "") {
+          templateInput.value = savedTemplate;
+        } else {
+          templateInput.value = PRESETS.islami;
+          setActivePreset("islami");
+        }
+
+        if (savedGuests) {
+          guestListInput.value = savedGuests;
+        }
+
+        updateLiveGuestCounter();
+        saveToStorage();
+      }
+
+      function normalizeBaseUrl(rawUrl) {
+        const trimmed = rawUrl.trim();
+        if (!trimmed) return "";
+        return trimmed.replace(/\/+$/, "");
+      }
+
+      function encodeGuestNameForUrl(name) {
+        return encodeURIComponent(name.trim()).replace(/%20/g, "+");
+      }
+
+      function copyToClipboard(text, onSuccess) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(text)
+            .then(onSuccess)
+            .catch(() => {
+              fallbackCopy(text);
+              onSuccess();
+            });
+        } else {
+          fallbackCopy(text);
+          onSuccess();
+        }
+      }
+
+      function fallbackCopy(text) {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+      }
+
+      function markCardProcessed(cardEl, statusBadgeEl) {
+        cardEl.classList.add("border-emerald-300/80", "dark:border-emerald-500/40");
+        statusBadgeEl.classList.remove("hidden");
+      }
+
+      function generateCards() {
+        const cleanBaseUrl = normalizeBaseUrl(baseUrlInput.value);
+        const template = templateInput.value;
+        const guests = parseGuests(guestListInput.value);
+
+        if (!cleanBaseUrl) {
+          showToast("Mohon isi Link Undangan Dasar terlebih dahulu");
+          baseUrlInput.focus();
+          return;
+        }
+
+        if (!template.trim()) {
+          showToast("Mohon isi Template Pesan WhatsApp terlebih dahulu");
+          templateInput.focus();
+          return;
+        }
+
+        if (guests.length === 0) {
+          showToast("Mohon masukkan minimal satu nama tamu");
+          guestListInput.focus();
+          return;
+        }
+
+        resultsList.innerHTML = "";
+        searchGuestInput.value = "";
+        totalCountBadge.textContent = `${guests.length} Tamu`;
+        resultsSection.hidden = false;
+
+        guests.forEach((guestName, index) => {
+          const encodedName = encodeGuestNameForUrl(guestName);
+          const guestUrl = `${cleanBaseUrl}/?to=${encodedName}`;
+          const finalMessage = template
+            .replace(/\[nama\]/g, guestName)
+            .replace(/\[link\]/g, guestUrl);
+
+          const card = document.createElement("article");
+          card.dataset.guestName = guestName.toLowerCase();
+          card.className =
+            "guest-card rounded-xl bg-slate-50/90 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-700/80 p-4 space-y-3 transition-colors";
+
+          // Top Row: Number, Guest Name, Processed Status
+          const topRow = document.createElement("div");
+          topRow.className = "flex items-center justify-between gap-2";
+
+          const nameGroup = document.createElement("div");
+          nameGroup.className = "flex items-center gap-2.5 min-w-0";
+
+          const numBadge = document.createElement("span");
+          numBadge.className =
+            "w-6 h-6 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300 inline-flex items-center justify-center shrink-0";
+          numBadge.textContent = String(index + 1);
+
+          const nameTitle = document.createElement("h3");
+          nameTitle.className = "text-sm sm:text-base font-semibold text-slate-900 dark:text-white truncate";
+          nameTitle.textContent = guestName;
+
+          nameGroup.appendChild(numBadge);
+          nameGroup.appendChild(nameTitle);
+
+          const statusBadge = document.createElement("span");
+          statusBadge.className =
+            "hidden shrink-0 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-500/30";
+          statusBadge.textContent = "Sudah disalin / dikirim";
+
+          topRow.appendChild(nameGroup);
+          topRow.appendChild(statusBadge);
+
+          // Link Preview Box with quick copy link
+          const linkBox = document.createElement("div");
+          linkBox.className =
+            "flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/70 text-xs";
+
+          const linkText = document.createElement("span");
+          linkText.className = "text-indigo-600 dark:text-indigo-400 truncate font-mono";
+          linkText.textContent = guestUrl;
+
+          const copyLinkBtn = document.createElement("button");
+          copyLinkBtn.type = "button";
+          copyLinkBtn.className =
+            "shrink-0 text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-300 font-medium transition";
+          copyLinkBtn.textContent = "Salin Link";
+          copyLinkBtn.addEventListener("click", () => {
+            copyToClipboard(guestUrl, () => {
+              showToast(`Link untuk ${guestName} disalin`);
+            });
+          });
+
+          linkBox.appendChild(linkText);
+          linkBox.appendChild(copyLinkBtn);
+
+          // Action Buttons
+          const actionsRow = document.createElement("div");
+          actionsRow.className = "grid grid-cols-2 gap-2.5 pt-0.5";
+
+          const copyMsgBtn = document.createElement("button");
+          copyMsgBtn.type = "button";
+          copyMsgBtn.className =
+            "inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 transition active:scale-[0.98]";
+          copyMsgBtn.innerHTML = `
+            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span>Salin Pesan</span>
+          `;
+          copyMsgBtn.addEventListener("click", () => {
+            copyToClipboard(finalMessage, () => {
+              markCardProcessed(card, statusBadge);
+              showToast(`Pesan untuk ${guestName} tersalin`);
+            });
+          });
+
+          const waBtn = document.createElement("a");
+          waBtn.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(finalMessage)}`;
+          waBtn.target = "_blank";
+          waBtn.rel = "noopener noreferrer";
+          waBtn.setAttribute("role", "button");
+          waBtn.className =
+            "inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white shadow-xs transition active:scale-[0.98]";
+          waBtn.innerHTML = `
+            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+            </svg>
+            <span>Kirim WA</span>
+          `;
+          waBtn.addEventListener("click", () => {
+            markCardProcessed(card, statusBadge);
+          });
+
+          actionsRow.appendChild(copyMsgBtn);
+          actionsRow.appendChild(waBtn);
+
+          card.appendChild(topRow);
+          card.appendChild(linkBox);
+          card.appendChild(actionsRow);
+
+          resultsList.appendChild(card);
+        });
+
+        resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      // Live Search Filter
+      searchGuestInput.addEventListener("input", () => {
+        const keyword = searchGuestInput.value.toLowerCase().trim();
+        const cards = resultsList.querySelectorAll(".guest-card");
+        cards.forEach((card) => {
+          const match = card.dataset.guestName.includes(keyword);
+          card.classList.toggle("hidden", !match);
+        });
+      });
+
+      // Reset Modal Flow
+      resetBtn.addEventListener("click", () => {
+        resetModal.classList.remove("hidden");
+        resetModal.classList.add("flex");
+      });
+
+      cancelResetBtn.addEventListener("click", () => {
+        resetModal.classList.add("hidden");
+        resetModal.classList.remove("flex");
+      });
+
+      resetModal.addEventListener("click", (e) => {
+        if (e.target === resetModal) {
+          resetModal.classList.add("hidden");
+          resetModal.classList.remove("flex");
+        }
+      });
+
+      confirmResetBtn.addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEYS.baseUrl);
+        localStorage.removeItem(STORAGE_KEYS.template);
+        localStorage.removeItem(STORAGE_KEYS.guests);
+
+        baseUrlInput.value = "";
+        templateInput.value = PRESETS.islami;
+        setActivePreset("islami");
+        guestListInput.value = "";
+        updateLiveGuestCounter();
+
+        resultsList.innerHTML = "";
+        totalCountBadge.textContent = "0 Tamu";
+        resultsSection.hidden = true;
+
+        resetModal.classList.add("hidden");
+        resetModal.classList.remove("flex");
+        showToast("Semua data berhasil direset");
+      });
+
+      presetButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.preset;
+          if (PRESETS[key]) {
+            templateInput.value = PRESETS[key];
+            setActivePreset(key);
+            saveToStorage();
+          }
+        });
+      });
+
+      [baseUrlInput, templateInput, guestListInput].forEach((el) => {
+        el.addEventListener("input", () => {
+          saveToStorage();
+          if (el === guestListInput) {
+            updateLiveGuestCounter();
+          }
+        });
+      });
+
+      generateBtn.addEventListener("click", generateCards);
+
+      loadInitialData();
+    })();
+  </script>
+</body>
+</html>
